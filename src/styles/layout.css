@@ -1,0 +1,780 @@
+/* ==========================================================================
+   Trattoria Bellavista — Spatial Layout & Responsive Grid Architecture
+   Verified overflow-safe at 1440×900 (desktop) and 390×844 (mobile)
+   ========================================================================== */
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.page-main {
+  flex: 1 0 auto;
+}
+
+/* ==========================================================================
+   Sticky Editorial Navigation Header (<= 72px height)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  height: var(--nav-height);
+  max-height: 72px;
+  background-color: var(--espresso-deep);
+  border-bottom: 1px solid var(--ink-brass);
+  color: var(--paper-bright);
+  box-shadow: 0 4px 18px rgba(35, 23, 16, 0.24);
+}
+
+.site-header-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--paper-bright);
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-mark:hover {
+  color: var(--paper-bright);
+}
+
+.brand-mark-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-mark-est {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-brass-glow);
+  white-space: nowrap;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav-link {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper-aged);
+  padding: 6px 2px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+  white-space: nowrap;
+}
+
+.site-nav-link:hover {
+  color: var(--ink-brass-glow);
+  border-bottom-color: var(--ink-brass);
+}
+
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-folio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-brass);
+  border-radius: var(--radius-sharp);
+  padding: 7px 13px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.nav-folio-btn:hover {
+  background-color: rgba(182, 137, 69, 0.18);
+  border-color: var(--ink-brass-glow);
+}
+
+.nav-folio-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--ink-brass-glow);
+  color: var(--espresso-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-reserve-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ink-terracotta);
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-terracotta);
+  border-radius: var(--radius-sharp);
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.nav-reserve-link:hover {
+  background-color: var(--ink-terracotta-deep);
+  border-color: var(--ink-terracotta-deep);
+  color: var(--paper-bright);
+}
+
+/* ==========================================================================
+   Shared Editorial Sections & Headers
+   ========================================================================== */
+
+.section-band {
+  padding: 58px 28px;
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+}
+
+.section-band--aged {
+  background-color: var(--paper-aged);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.la-carta-section .section-inner {
+  max-width: var(--folio-max);
+}
+
+.reservation-section .section-inner {
+  max-width: var(--reservation-max);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.section-header--split {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.14;
+  color: var(--espresso-deep);
+}
+
+.section-lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--espresso-muted);
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   Hero Editorial Broadsheet Masthead (Compact above-the-fold framing)
+   ========================================================================== */
+
+.hero-section {
+  padding: 36px 28px 34px;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--paper-base);
+  background-image: var(--paper-grain);
+}
+
+.hero-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+}
+
+.hero-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--ink-brass);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4.4vw, 4.05rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--espresso-deep);
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--espresso-bark);
+  line-height: 1.4;
+}
+
+.hero-story {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--espresso-muted);
+  max-width: 60ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.hero-colophon-card {
+  position: relative;
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--espresso-bark);
+  box-shadow:
+    inset 0 0 0 5px var(--paper-bright),
+    inset 0 0 0 6px var(--ink-brass),
+    var(--shadow-card);
+  padding: 24px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-colophon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero-colophon-label {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-chianti);
+}
+
+.hero-colophon-heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--espresso-deep);
+  margin-top: 2px;
+}
+
+.hero-hours-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.hero-hours-item dt {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  margin-bottom: 2px;
+}
+
+.hero-hours-item dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: var(--espresso-deep);
+}
+
+.hero-cellar-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--espresso-muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hero-featured-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: var(--paper-aged);
+  border: 1px solid var(--border-hairline);
+}
+
+.hero-featured-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero-featured-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+}
+
+.hero-featured-name {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--espresso-deep);
+}
+
+/* ==========================================================================
+   La Tavola in 3D Stage Layout
+   ========================================================================== */
+
+.tavola-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 18px;
+}
+
+.tavola-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.tavola-stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Evening Tasting Folio Drawer (420px desktop / 100vw mobile)
+   ========================================================================== */
+
+.folio-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background-color: rgba(35, 23, 16, 0.56);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.folio-drawer {
+  position: relative;
+  z-index: var(--z-drawer);
+  width: 420px;
+  max-width: 100vw;
+  height: 100vh;
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  border-left: 2px solid var(--espresso-deep);
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  color: var(--espresso-deep);
+}
+
+.folio-drawer-header {
+  position: sticky;
+  top: 0;
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--ink-brass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.folio-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.folio-drawer-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: var(--paper-aged);
+  border-top: 1px solid var(--border-medium);
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Reservation Ledger 2-Column Layout
+   ========================================================================== */
+
+.reservation-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.reservation-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Editorial Colophon Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--espresso-deep);
+  color: var(--paper-aged);
+  border-top: 2px solid var(--ink-brass);
+  padding: 44px 28px 34px;
+}
+
+.site-footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--paper-bright);
+  letter-spacing: 0.05em;
+}
+
+.footer-tagline {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-brass-glow);
+  margin-top: 4px;
+}
+
+.footer-copy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(239, 229, 211, 0.86);
+  margin-top: 12px;
+  max-width: 44ch;
+}
+
+.footer-col-title {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-brass-glow);
+  margin-bottom: 12px;
+}
+
+.footer-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--paper-bright);
+}
+
+.footer-meta-list span {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(239, 229, 211, 0.72);
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav-link {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-bright);
+  text-decoration: none;
+  width: fit-content;
+  border-bottom: 1px solid transparent;
+  transition: color var(--duration-fast) var(--ease-editorial), border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.footer-nav-link:hover {
+  color: var(--ink-brass-glow);
+  border-bottom-color: var(--ink-brass);
+}
+
+.site-footer-bottom {
+  max-width: var(--container-max);
+  margin: 28px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(182, 137, 69, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(239, 229, 211, 0.76);
+}
+
+/* ==========================================================================
+   Tablet & Mobile Responsive Breakpoints (1024px, 860px, 640px / 390×844)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tavola-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .reservation-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .site-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    height: var(--nav-height-mobile);
+  }
+
+  .site-header-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-mark-title {
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+  }
+
+  .brand-mark-est {
+    display: none;
+  }
+
+  .nav-folio-prefix {
+    display: none;
+  }
+
+  .site-nav-actions {
+    gap: 6px;
+  }
+
+  .nav-folio-btn {
+    padding: 6px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+    gap: 5px;
+  }
+
+  .nav-reserve-link {
+    padding: 6px 9px;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+  }
+
+  .hero-section {
+    padding: 26px 16px 24px;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-hours-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-featured-jump {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-band {
+    padding: 40px 16px;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  .folio-drawer {
+    width: 100vw;
+    border-left: none;
+  }
+
+  .reservation-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer {
+    padding: 34px 16px 28px;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

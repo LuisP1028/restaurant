@@ -1,0 +1,1714 @@
+/* ==========================================================================
+   Trattoria Bellavista — Components, 3D Stage Chrome, Menu Controls,
+   Hotspots, Folio Drawer, Chianti Destructive Guards & Reservation Ledger
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Shared Editorial Buttons
+   ========================================================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-terracotta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.btn-primary {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border: 1px solid var(--espresso-deep);
+}
+
+.btn-primary:hover {
+  background-color: var(--espresso-bark);
+  border-color: var(--espresso-bark);
+  color: var(--paper-bright);
+}
+
+.btn-terracotta {
+  background-color: var(--ink-terracotta);
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-terracotta);
+}
+
+.btn-terracotta:hover {
+  background-color: var(--ink-terracotta-deep);
+  border-color: var(--ink-terracotta-deep);
+  color: var(--paper-bright);
+}
+
+.btn-secondary {
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  border: 1.5px solid var(--espresso-deep);
+}
+
+.btn-secondary:hover {
+  background-color: var(--paper-vellum);
+  color: var(--espresso-deep);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--espresso-deep);
+  border: 1px solid var(--espresso-bark);
+}
+
+.btn-ghost:hover {
+  background-color: var(--paper-vellum);
+  color: var(--espresso-deep);
+}
+
+/* Menu Row Action Stamps */
+.btn-inspect-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sharp);
+  border: 1px solid var(--ink-terracotta);
+  background-color: rgba(168, 74, 40, 0.06);
+  color: var(--ink-terracotta);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.btn-inspect-3d:hover {
+  background-color: var(--ink-terracotta);
+  color: var(--paper-bright);
+}
+
+.btn-add-folio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: var(--radius-sharp);
+  border: 1px solid var(--espresso-bark);
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.btn-add-folio:hover {
+  background-color: var(--espresso-deep);
+  border-color: var(--espresso-deep);
+  color: var(--paper-bright);
+}
+
+/* ==========================================================================
+   2. La Tavola in 3D — Stage, Dish Selector, Ambiance Toggle & Hotspots
+   ========================================================================== */
+
+.dish-selector-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dish-tab-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.dish-tab-btn:hover {
+  background-color: var(--paper-vellum);
+  border-color: var(--espresso-deep);
+}
+
+.dish-tab-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+  box-shadow: inset 0 -2px 0 var(--ink-terracotta);
+}
+
+.dish-tab-index {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dish-tab-btn.is-active .dish-tab-index {
+  color: var(--ink-brass-glow);
+}
+
+.dish-tab-name {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Ambiance Lighting Segmented Control */
+.ambiance-toggle {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--paper-aged);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  padding: 3px;
+  gap: 3px;
+}
+
+.ambiance-btn {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sharp);
+  background: transparent;
+  color: var(--espresso-bark);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.ambiance-btn:hover {
+  background-color: rgba(230, 216, 192, 0.7);
+  color: var(--espresso-deep);
+}
+
+.ambiance-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+}
+
+/* Architectural Tasting Plinth Viewport */
+.tavola-viewport-shell {
+  position: relative;
+  width: 100%;
+}
+
+.tavola-viewport-frame {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  aspect-ratio: 16 / 10;
+  border: 2px solid var(--espresso-deep);
+  box-shadow:
+    inset 0 0 0 1px var(--ink-brass),
+    var(--shadow-stage);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  transition: background var(--duration-stage) var(--ease-editorial);
+}
+
+/* Cohesive Studio CSS Backdrops Synchronized to data-lighting-preset */
+#la-tavola-3d[data-lighting-preset="daylight"] .tavola-viewport-frame {
+  background: radial-gradient(circle at 50% 44%, #EFE6D6 0%, #D8C8AE 100%);
+}
+
+#la-tavola-3d[data-lighting-preset="candlelight"] .tavola-viewport-frame {
+  background: radial-gradient(circle at 54% 42%, #3A2519 0%, #170E09 100%);
+}
+
+.tavola-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tavola-canvas:active {
+  cursor: grabbing;
+}
+
+.tavola-canvas.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Floating Stage Control Bar */
+.tavola-stage-controls {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-hint-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: rgba(35, 23, 16, 0.84);
+  color: var(--paper-bright);
+  border: 1px solid rgba(182, 137, 69, 0.65);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stage-ctrl-btn {
+  min-height: 34px;
+  padding: 6px 11px;
+  background-color: rgba(250, 246, 238, 0.94);
+  color: var(--espresso-deep);
+  border: 1px solid var(--espresso-bark);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.stage-ctrl-btn:hover:not(:disabled) {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+}
+
+.stage-ctrl-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.stage-ctrl-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--ink-brass-glow);
+  border-color: var(--ink-brass);
+}
+
+.tavola-kbd-hint {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--espresso-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tavola-kbd-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border-medium);
+  background-color: var(--paper-bright);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--espresso-deep);
+}
+
+/* ==========================================================================
+   3. 3D Projected Hotspot Overlay & Provenance Card
+   ========================================================================== */
+
+.hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-hotspot);
+  overflow: hidden;
+}
+
+.hotspot-pin-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  will-change: transform;
+  transition: opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.hotspot-pin-btn[data-visible="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hotspot-pin-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--espresso-deep);
+  border: 2px solid var(--ink-brass-glow);
+  color: var(--ink-brass-glow);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 4px rgba(212, 168, 95, 0.26),
+    0 4px 10px rgba(35, 23, 16, 0.35);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial);
+}
+
+.hotspot-pin-btn:hover .hotspot-pin-seal,
+.hotspot-pin-btn.is-active .hotspot-pin-seal {
+  background-color: var(--ink-terracotta);
+  border-color: var(--paper-bright);
+  color: var(--paper-bright);
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 5px rgba(168, 74, 40, 0.32),
+    0 6px 14px rgba(35, 23, 16, 0.42);
+}
+
+.hotspot-popover {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: var(--z-hotspot-card);
+  width: min(300px, calc(100% - 28px));
+  background-color: rgba(250, 246, 238, 0.97);
+  border: 1px solid rgba(35, 23, 16, 0.3);
+  border-left: 3px solid var(--ink-terracotta);
+  box-shadow: 0 12px 28px rgba(35, 23, 16, 0.26);
+  padding: 12px 14px;
+  color: var(--espresso-deep);
+  pointer-events: auto;
+}
+
+#la-tavola-3d[data-webgl-status="webgl-unavailable"] .hotspot-popover,
+#la-tavola-3d[data-webgl-status="context-lost"] .hotspot-popover {
+  top: 74px;
+}
+
+.hotspot-popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hotspot-popover-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+}
+
+.hotspot-popover-title {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--espresso-deep);
+  margin-top: 2px;
+}
+
+.hotspot-popover-italian {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--ink-ochre-text);
+}
+
+.hotspot-popover-close {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--espresso-deep);
+  border-radius: var(--radius-sharp);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hotspot-popover-close:hover {
+  background-color: var(--paper-vellum);
+}
+
+.hotspot-popover-body {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--espresso-muted);
+  margin-top: 6px;
+}
+
+.hotspot-popover-prep {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--espresso-bark);
+}
+
+/* ==========================================================================
+   4. Illustrated SVG WebGL Fallback & Diagnostic Banner
+   ========================================================================== */
+
+.stage-fallback-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.stage-diagnostic-banner {
+  position: relative;
+  z-index: 16;
+  background-color: var(--paper-aged);
+  border-bottom: 1px solid var(--border-medium);
+  border-left: 4px solid var(--ink-chianti);
+  color: var(--espresso-deep);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stage-diagnostic-text {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--espresso-deep);
+  max-width: 68ch;
+}
+
+.stage-diagnostic-text strong {
+  color: var(--ink-chianti);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 6px;
+}
+
+.stage-fallback-illustration {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px 62px;
+  position: relative;
+}
+
+.stage-fallback-svg {
+  width: min(380px, 84%);
+  height: auto;
+  max-height: 290px;
+  filter: drop-shadow(0 14px 24px rgba(35, 23, 16, 0.2));
+}
+
+.stage-fallback-caption {
+  margin-top: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--espresso-bark);
+}
+
+#la-tavola-3d[data-lighting-preset="candlelight"] .stage-fallback-caption {
+  color: var(--ink-brass-glow);
+}
+
+/* ==========================================================================
+   5. Right Tasting Dossier Sidebar
+   ========================================================================== */
+
+.tavola-dossier {
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--espresso-bark);
+  box-shadow:
+    inset 0 0 0 4px var(--paper-bright),
+    inset 0 0 0 5px var(--ink-brass),
+    var(--shadow-card);
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dossier-head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.dossier-course {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+}
+
+.dossier-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.dossier-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--espresso-deep);
+}
+
+.dossier-price {
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--espresso-deep);
+  white-space: nowrap;
+}
+
+.dossier-italian {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--espresso-muted);
+  margin-top: 3px;
+}
+
+.dossier-summary {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--espresso-deep);
+}
+
+.dossier-tableware {
+  background-color: var(--paper-aged);
+  border-left: 3px solid var(--ink-brass);
+  padding: 10px 12px;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--espresso-bark);
+}
+
+.dossier-tableware strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  margin-bottom: 3px;
+}
+
+.dossier-hotspots-label {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--espresso-bark);
+  margin-bottom: 8px;
+}
+
+.dossier-hotspot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dossier-hotspot-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background-color: var(--paper-base);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.dossier-hotspot-btn:hover {
+  background-color: var(--paper-vellum);
+  border-color: var(--espresso-bark);
+}
+
+.dossier-hotspot-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+}
+
+.dossier-hotspot-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-terracotta);
+  color: var(--ink-terracotta);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dossier-hotspot-btn.is-active .dossier-hotspot-num {
+  border-color: var(--ink-brass-glow);
+  color: var(--ink-brass-glow);
+}
+
+.dossier-hotspot-name {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dossier-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.dossier-actions .btn-primary,
+.dossier-actions .btn-secondary {
+  padding: 10px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-align: center;
+}
+
+/* ==========================================================================
+   6. La Carta — Print Style Switcher, Filter Bar & Empty State
+   ========================================================================== */
+
+.print-switcher {
+  background-color: var(--paper-aged);
+  border: 1px solid var(--border-medium);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.print-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.print-era-btn {
+  flex: 1 1 180px;
+  min-height: 48px;
+  padding: 9px 14px;
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.print-era-years {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-ochre-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.print-era-btn.is-active .print-era-years {
+  color: var(--ink-brass-glow);
+}
+
+.print-era-label {
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.print-curatorial-ref {
+  font-style: normal;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-ochre-text);
+}
+
+.print-era-btn:hover {
+  background-color: var(--paper-vellum);
+  border-color: var(--espresso-deep);
+}
+
+.print-era-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-brass);
+  box-shadow: inset 0 -2px 0 var(--ink-brass);
+}
+
+.print-curatorial-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--espresso-muted);
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 10px;
+}
+
+.print-curatorial-note strong {
+  font-style: normal;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-terracotta);
+  margin-right: 6px;
+}
+
+/* Recessed Filter Bar */
+.menu-filter-bar {
+  background-color: var(--paper-aged);
+  border: 1px solid var(--border-hairline);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.course-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.course-tab {
+  min-height: 38px;
+  padding: 7px 14px;
+  background-color: transparent;
+  color: var(--espresso-bark);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.course-tab:hover {
+  background-color: var(--paper-vellum);
+  color: var(--espresso-deep);
+}
+
+.course-tab.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+}
+
+.filter-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.dietary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  background-color: var(--paper-bright);
+  color: var(--espresso-bark);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.filter-pill:hover {
+  background-color: var(--paper-vellum);
+  color: var(--espresso-deep);
+}
+
+.filter-pill.is-active {
+  background-color: var(--ink-olive);
+  border-color: var(--ink-olive-deep);
+  color: var(--paper-bright);
+}
+
+.filter-pill--3d {
+  border-color: var(--ink-terracotta);
+  color: var(--ink-terracotta);
+}
+
+.filter-pill--3d.is-active {
+  background-color: var(--ink-terracotta);
+  border-color: var(--ink-terracotta-deep);
+  color: var(--paper-bright);
+}
+
+.menu-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.menu-search-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 34px 7px 12px;
+  background-color: var(--paper-bright); /* Clean input, never paper-grain */
+  background-image: none;
+  color: var(--espresso-deep);
+  border: 1px solid var(--espresso-bark);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+}
+
+.menu-search-input::placeholder {
+  color: var(--espresso-muted);
+  font-style: italic;
+}
+
+.menu-search-input::-webkit-search-cancel-button,
+.menu-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-search-clear {
+  position: absolute;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--espresso-bark);
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sharp);
+}
+
+.menu-search-clear:hover {
+  background-color: var(--paper-vellum);
+  color: var(--espresso-deep);
+}
+
+.menu-filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--espresso-muted);
+}
+
+/* Menu Empty State */
+.menu-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--espresso-deep);
+}
+
+.menu-empty-state p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--espresso-muted);
+  max-width: 44ch;
+}
+
+/* ==========================================================================
+   7. Evening Tasting Folio Drawer Components
+   ========================================================================== */
+
+.folio-drawer-header .section-eyebrow {
+  color: var(--ink-brass-glow);
+}
+
+.folio-drawer-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--paper-bright);
+  margin-top: 2px;
+}
+
+.folio-drawer-header .btn-ghost {
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.72rem;
+}
+
+.folio-drawer-header .btn-ghost:hover {
+  background-color: rgba(182, 137, 69, 0.22);
+  color: var(--paper-bright);
+}
+
+.folio-footer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.folio-footer-actions .btn-primary,
+.folio-footer-actions .btn-secondary {
+  padding: 10px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.folio-empty {
+  text-align: center;
+  padding: 36px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--espresso-muted);
+}
+
+.folio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.folio-line-item {
+  background-color: var(--paper-base);
+  border: 1px solid var(--border-hairline);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.folio-line-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.folio-line-info > strong {
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.3;
+}
+
+.folio-line-info .menu-item-region {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.folio-qty-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.folio-qty-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--espresso-bark);
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.folio-qty-btn:hover {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+}
+
+.folio-qty-value {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-remove-btn {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-chianti);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sharp);
+}
+
+.folio-remove-btn:hover {
+  border-color: var(--ink-chianti);
+  background-color: rgba(107, 35, 40, 0.06);
+}
+
+.folio-subtotal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--espresso-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-persistence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-olive);
+}
+
+.folio-undo-bar {
+  background-color: var(--paper-aged);
+  border: 1px solid var(--ink-olive);
+  border-left: 3px solid var(--ink-olive);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--espresso-deep);
+}
+
+/* ==========================================================================
+   8. Chianti Inline Confirmation Bar (Destructive Action Guard)
+   ========================================================================== */
+
+.chianti-confirm-bar {
+  background-color: var(--paper-bright);
+  border: 1.5px solid var(--ink-chianti);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  border-radius: var(--radius-sharp);
+}
+
+.chianti-confirm-text {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-chianti);
+  flex: 1 1 200px;
+}
+
+.chianti-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-chianti-confirm {
+  min-height: 36px;
+  padding: 7px 13px;
+  background-color: var(--ink-chianti);
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-chianti);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.btn-chianti-confirm:hover {
+  background-color: var(--ink-chianti-deep);
+  border-color: var(--ink-chianti-deep);
+}
+
+.btn-chianti-keep {
+  min-height: 36px;
+  padding: 7px 13px;
+  background-color: transparent;
+  color: var(--espresso-deep);
+  border: 1px solid var(--espresso-bark);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.btn-chianti-keep:hover {
+  background-color: var(--paper-vellum);
+}
+
+/* ==========================================================================
+   9. Reservation Ledger, Inputs, Field Validation & Confirmed Voucher
+   ========================================================================== */
+
+.reservation-aside {
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--border-medium);
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.reservation-aside h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--espresso-deep);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.reservation-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.reservation-hours dt {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  margin-bottom: 2px;
+}
+
+.reservation-hours dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--espresso-deep);
+}
+
+.reservation-zones-info {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.reservation-zones-info h4 {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--espresso-bark);
+  margin-bottom: 8px;
+}
+
+.reservation-zones-info ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--espresso-muted);
+}
+
+.reservation-zones-info strong {
+  color: var(--espresso-deep);
+}
+
+.reservation-policy {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--espresso-muted);
+}
+
+.form-sub-label {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso-muted);
+  margin-top: 4px;
+}
+
+.reservation-form-card {
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  border: 2px solid var(--espresso-deep);
+  box-shadow:
+    inset 0 0 0 5px var(--paper-bright),
+    inset 0 0 0 6px var(--ink-brass),
+    var(--shadow-card);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.reservation-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+fieldset.form-field {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+fieldset.form-field > legend.form-label {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso-bark);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background-color: var(--paper-bright); /* Clean interior, never paper-grain */
+  background-image: none;
+  color: var(--espresso-deep);
+  border: 1px solid var(--espresso-bark);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+.form-textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.form-input.has-error,
+.form-textarea.has-error {
+  border-color: var(--ink-chianti);
+  border-width: 1.5px;
+  background-color: #FCF7F6;
+}
+
+.form-error {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-chianti); /* 9.68:1 AAA contrast */
+}
+
+.time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.time-slot-btn {
+  min-height: 42px;
+  padding: 7px 6px;
+  background-color: var(--paper-bright);
+  color: var(--espresso-deep);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.time-slot-btn:hover {
+  background-color: var(--paper-vellum);
+  border-color: var(--espresso-deep);
+}
+
+.time-slot-btn.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+}
+
+.seating-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.seating-card {
+  text-align: left;
+  padding: 11px 12px;
+  background-color: var(--paper-base);
+  color: var(--espresso-deep);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sharp);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.seating-card:hover {
+  background-color: var(--paper-vellum);
+  border-color: var(--espresso-deep);
+}
+
+.seating-card.is-active {
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border-color: var(--ink-brass);
+}
+
+.reservation-voucher {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reservation-voucher h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--espresso-deep);
+}
+
+.voucher-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  background-color: var(--ink-olive);
+  color: var(--paper-bright);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sharp);
+}
+
+.voucher-code {
+  font-family: var(--font-ui);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  color: var(--espresso-deep);
+  padding: 10px 14px;
+  background-color: var(--paper-aged);
+  border: 1px dashed var(--ink-brass);
+  text-align: center;
+}
+
+.voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.voucher-grid dt {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  margin-bottom: 2px;
+}
+
+.voucher-grid dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: var(--espresso-deep);
+}
+
+.reservation-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--paper-aged);
+  border: 1px solid var(--border-medium);
+  border-left: 3px solid var(--ink-olive);
+  padding: 11px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--espresso-deep);
+}
+
+/* ==========================================================================
+   10. Mobile Refinements (<= 640px / 390×844)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .dish-selector-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .dish-tab-btn {
+    padding: 8px 10px;
+  }
+
+  .ambiance-toggle {
+    width: 100%;
+  }
+
+  .ambiance-btn {
+    flex: 1 1 50%;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+  }
+
+  .dish-tab-name {
+    font-size: 0.82rem;
+  }
+
+  .tavola-viewport-frame {
+    min-height: 360px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .tavola-stage-controls {
+    position: static;
+    padding-top: 2px;
+  }
+
+  .hotspot-popover {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .dossier-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-search-wrap {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .time-slot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seating-grid,
+  .voucher-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reservation-form-card,
+  .reservation-voucher {
+    padding: 22px 18px;
+  }
+}

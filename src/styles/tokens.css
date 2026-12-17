@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Trattoria Bellavista — Cucina & Cantina, Est. 1958
+   Design Tokens: Warm Parchment Cream, Roasted Espresso & Letterpress Inks
+   WCAG 2.1 AA/AAA verified · Zero external network/font dependencies
+   ========================================================================== */
+
+:root {
+  /* Warm Parchment Cream Surfaces */
+  --paper-bright: #FAF6EE;        /* Elevated folio sheets, modals, active cards */
+  --paper-base: #F6EFE2;          /* Primary page canvas */
+  --paper-aged: #EFE5D3;          /* Recessed bands, filter bars, mat surrounds */
+  --paper-vellum: #E6D8C0;        /* Pressed controls, inset borders, hover fills */
+
+  /* Roasted Espresso Inks & Evening Surfaces */
+  --espresso-deep: #231710;       /* Primary ink (15.28:1 on base), CTAs, Candlelight */
+  --espresso-roast: #2E1E16;      /* Secondary ink (13.98:1), sticky header, footer */
+  --espresso-bark: #3D281D;       /* Display accents (12.08:1), structural rules */
+  --espresso-muted: #5C4334;      /* Italic descriptors, captions, metadata (7.96:1) */
+
+  /* Letterpress Spot Inks (2- & 3-Plate Tradition) */
+  --ink-terracotta: #A84A28;      /* Primary print accent, 3D Inspect CTA (5.00:1 on base) */
+  --ink-terracotta-deep: #8F3A1D; /* Terracotta hover / text on #E6D8C0 (5.36:1) */
+  --ink-brass: #B68945;           /* DECORATIVE ONLY on light cream; AA text on #231710 (5.54:1) */
+  --ink-ochre-text: #7D5B24;      /* WCAG AA readable ochre text on light cream (5.41:1) */
+  --ink-brass-glow: #D4A85F;      /* AAA gilded text & hotspot rings on dark espresso (7.96:1) */
+  --ink-olive: #4F5D44;           /* Dietary tags & positive accents (6.16:1 on base) */
+  --ink-olive-deep: #3E4B34;      /* Olive hover / active pill fill */
+  --ink-chianti: #6B2328;         /* Wine folio, validation errors, destructive guards (9.68:1) */
+  --ink-chianti-deep: #52191E;    /* Chianti button hover */
+
+  /* Semantic Aliases */
+  --bg-page: var(--paper-base);
+  --bg-surface: var(--paper-bright);
+  --bg-band: var(--paper-aged);
+  --text-primary: var(--espresso-deep);
+  --text-secondary: var(--espresso-muted);
+  --border-hairline: rgba(61, 40, 29, 0.24);
+  --border-medium: rgba(61, 40, 29, 0.42);
+  --border-strong: rgba(35, 23, 16, 0.85);
+  --focus-ring: #A84A28;
+
+  /* Offline-Safe Editorial Font Stacks (Zero CDN Dependencies) */
+  --font-display: 'Didot', 'Bodoni 72', 'Big Caslon', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Iowan Old Style', 'Baskerville', 'Palatino', Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-serif);
+  --font-deco: 'Optima', 'Futura', 'Avenir Next Condensed', 'Gill Sans', system-ui, sans-serif;
+  --font-ui: 'Avenir Next', 'Optima', 'Gill Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Self-Contained Inline SVG Paper-Grain Texture (opacity: 0.045) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+
+  /* Layout & Spatial Rhythm */
+  --nav-height: 68px;
+  --nav-height-mobile: 60px;
+  --container-max: 1240px;
+  --folio-max: 1120px;
+  --reservation-max: 1080px;
+  --radius-sharp: 2px;
+  --radius-soft: 4px;
+
+  /* Editorial Shadows */
+  --shadow-card: 0 10px 28px rgba(35, 23, 16, 0.08);
+  --shadow-stage: 0 16px 40px rgba(35, 23, 16, 0.16);
+  --shadow-drawer: -12px 0 36px rgba(35, 23, 16, 0.28);
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 240ms;
+  --duration-stage: 380ms;
+
+  /* Layering */
+  --z-nav: 40;
+  --z-hotspot: 12;
+  --z-hotspot-card: 18;
+  --z-scrim: 90;
+  --z-drawer: 100;
+}
+
+/* ==========================================================================
+   Base Document Reset & Paper Canvas
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--paper-base);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  background-image: var(--paper-grain);
+  background-repeat: repeat;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--ink-terracotta);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink-terracotta-deep);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Screen-Reader Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced-Motion Global Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

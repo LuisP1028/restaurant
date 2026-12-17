@@ -1,0 +1,645 @@
+/* ==========================================================================
+   La Carta — Historical Print Editions (Menu Design in America, 1850–1985)
+   Transforms 5 craft layers simultaneously via [data-print-era]:
+     1. Outer & inner frame geometry
+     2. Corner ornament SVGs (FolioCorners)
+     3. Course header typography & divider motifs (EraDivider / CourseVignette)
+     4. Price alignment system (dotted tab leader vs architectural columnar rail)
+     5. Spot-ink accent palette & curatorial historian note
+   ========================================================================== */
+
+.menu-folio-sheet {
+  position: relative;
+  background-color: var(--paper-bright);
+  background-image: var(--paper-grain);
+  background-repeat: repeat;
+  color: var(--espresso-deep);
+  transition:
+    background-color var(--duration-normal) var(--ease-editorial),
+    border-color var(--duration-normal) var(--ease-editorial),
+    box-shadow var(--duration-normal) var(--ease-editorial);
+}
+
+/* Corner Ornament Positioning */
+.folio-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.folio-corner--tl { top: 12px; left: 12px; }
+.folio-corner--tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.folio-corner--bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.folio-corner--br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+/* Folio Masthead inside the Printed Sheet */
+.menu-folio-header {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.menu-folio-header .menu-folio-colophon {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+  margin-bottom: 6px;
+}
+
+.menu-folio-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--espresso-deep);
+}
+
+.menu-folios-body {
+  position: relative;
+  z-index: 3;
+}
+
+.menu-course-head-text {
+  min-width: 0;
+}
+
+.menu-folio-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: 32px;
+}
+
+.menu-folio-colophon {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--espresso-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 20px;
+}
+
+.menu-folio-colophon strong {
+  color: var(--espresso-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+}
+
+/* Shared Course Group & Dish Row Mechanics */
+.menu-course-group {
+  position: relative;
+  z-index: 3;
+}
+
+.menu-course-group + .menu-course-group {
+  margin-top: 40px;
+}
+
+.menu-course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.menu-course-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.menu-course-title {
+  font-size: 1.625rem;
+  line-height: 1.15;
+  color: var(--espresso-deep);
+  margin-top: 4px;
+}
+
+.menu-course-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--espresso-muted);
+  margin-top: 4px;
+}
+
+.menu-course-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--espresso-muted);
+  margin-top: 4px;
+}
+
+.era-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 12px 0 6px;
+}
+
+.course-vignette {
+  flex-shrink: 0;
+  width: 72px;
+  height: 58px;
+}
+
+.menu-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  row-gap: 22px;
+}
+
+/* Dish Row Base */
+.menu-item-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 12px;
+  border-radius: var(--radius-sharp);
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.menu-item-row:hover {
+  background-color: rgba(230, 216, 192, 0.28);
+}
+
+.menu-item-row.is-highlighted {
+  background-color: rgba(168, 74, 40, 0.1);
+  box-shadow: inset 3px 0 0 var(--ink-terracotta), 0 0 0 1px rgba(168, 74, 40, 0.35);
+}
+
+.menu-item-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.menu-item-name {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--espresso-deep);
+}
+
+.menu-item-leader {
+  flex: 1 1 20px;
+  min-width: 16px;
+  border-bottom: 1px dotted rgba(61, 40, 29, 0.45);
+  transform: translateY(-4px);
+}
+
+.menu-item-price {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--espresso-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.menu-item-region {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-ochre-text);
+}
+
+.menu-item-desc {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.885rem;
+  line-height: 1.48;
+  color: var(--espresso-muted);
+}
+
+.menu-item-pairing {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-chianti);
+  letter-spacing: 0.02em;
+}
+
+.menu-item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+
+.menu-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.dietary-tag {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-olive);
+  border: 1px solid rgba(79, 93, 68, 0.35);
+  background: rgba(79, 93, 68, 0.06);
+  padding: 2px 7px;
+  border-radius: var(--radius-sharp);
+}
+
+.menu-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   EDITION I: 1880s Belle Époque Engraved ([data-print-era="belle-epoque"])
+   Gilded Age copperplate bills of fare — symmetric Didot, acanthus corners,
+   double brass/espresso hairlines, Chianti numerals, dotted tab leaders
+   ========================================================================== */
+
+[data-print-era="belle-epoque"] .menu-folio-sheet {
+  background-color: var(--paper-bright);
+  border: 1px solid var(--espresso-bark);
+  box-shadow:
+    inset 0 0 0 6px var(--paper-bright),
+    inset 0 0 0 7px var(--espresso-bark),
+    inset 0 0 0 9px var(--paper-bright),
+    inset 0 0 0 10px var(--ink-brass),
+    var(--shadow-card);
+  padding: 48px 50px 42px;
+}
+
+[data-print-era="belle-epoque"] .folio-corner {
+  width: 34px;
+  height: 34px;
+  color: var(--ink-brass);
+}
+
+[data-print-era="belle-epoque"] .folio-corner--tl { top: 14px; left: 14px; }
+[data-print-era="belle-epoque"] .folio-corner--tr { top: 14px; right: 14px; }
+[data-print-era="belle-epoque"] .folio-corner--bl { bottom: 14px; left: 14px; }
+[data-print-era="belle-epoque"] .folio-corner--br { bottom: 14px; right: 14px; }
+
+[data-print-era="belle-epoque"] .menu-folio-masthead {
+  text-align: center;
+  align-items: center;
+  font-family: var(--font-display);
+}
+
+[data-print-era="belle-epoque"] .menu-course-head {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  padding: 6px 24px 12px;
+  border-bottom: none;
+}
+
+[data-print-era="belle-epoque"] .menu-course-kicker {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-chianti);
+  font-weight: 600;
+}
+
+[data-print-era="belle-epoque"] .menu-course-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--espresso-deep);
+}
+
+[data-print-era="belle-epoque"] .course-vignette {
+  display: none;
+}
+
+[data-print-era="belle-epoque"] .menu-course-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin-inline: auto;
+  row-gap: 18px;
+}
+
+[data-print-era="belle-epoque"] .menu-item-row {
+  padding: 10px 14px 14px;
+  border-bottom: 1px solid rgba(182, 137, 69, 0.25);
+}
+
+[data-print-era="belle-epoque"] .menu-item-row:last-child {
+  border-bottom: none;
+}
+
+[data-print-era="belle-epoque"] .menu-item-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+[data-print-era="belle-epoque"] .menu-item-leader {
+  display: block;
+  border-bottom: 1px dotted rgba(61, 40, 29, 0.48);
+}
+
+[data-print-era="belle-epoque"] .menu-item-price {
+  font-family: var(--font-serif);
+  color: var(--espresso-deep);
+}
+
+[data-print-era="belle-epoque"] .menu-item-region {
+  color: var(--ink-chianti);
+}
+
+/* ==========================================================================
+   EDITION II: 1930s Art Deco Supper Club ([data-print-era="art-deco"])
+   Jazz-age supper club & ocean liner — stepped ziggurats, dark espresso
+   cartouche with gilded brass-glow type, geometric sunburst, columnar prices
+   ========================================================================== */
+
+[data-print-era="art-deco"] .menu-folio-sheet {
+  background-color: var(--paper-base);
+  border: 2px solid var(--espresso-deep);
+  box-shadow:
+    inset 0 0 0 6px var(--paper-base),
+    inset 0 0 0 7px var(--ink-brass),
+    var(--shadow-card);
+  padding: 44px 42px 38px;
+}
+
+[data-print-era="art-deco"] .folio-corner {
+  width: 28px;
+  height: 28px;
+  color: var(--espresso-deep);
+}
+
+[data-print-era="art-deco"] .folio-corner--tl { top: 10px; left: 10px; }
+[data-print-era="art-deco"] .folio-corner--tr { top: 10px; right: 10px; }
+[data-print-era="art-deco"] .folio-corner--bl { bottom: 10px; left: 10px; }
+[data-print-era="art-deco"] .folio-corner--br { bottom: 10px; right: 10px; }
+
+[data-print-era="art-deco"] .menu-folio-masthead {
+  text-align: center;
+  align-items: center;
+  font-family: var(--font-deco);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+[data-print-era="art-deco"] .menu-course-head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--espresso-deep);
+  color: var(--paper-bright);
+  border: 1px solid var(--ink-brass);
+  padding: 16px 22px 14px;
+  margin-bottom: 14px;
+  gap: 4px;
+}
+
+[data-print-era="art-deco"] .menu-course-kicker {
+  font-family: var(--font-deco);
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  color: var(--ink-brass-glow);
+}
+
+[data-print-era="art-deco"] .menu-course-title {
+  font-family: var(--font-deco);
+  font-size: 1.48rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--paper-bright);
+}
+
+[data-print-era="art-deco"] .menu-course-sub,
+[data-print-era="art-deco"] .menu-course-note {
+  color: rgba(250, 246, 238, 0.82);
+  font-family: var(--font-deco);
+  font-style: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+[data-print-era="art-deco"] .course-vignette {
+  display: none;
+}
+
+[data-print-era="art-deco"] .menu-course-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  row-gap: 0;
+}
+
+[data-print-era="art-deco"] .menu-item-row {
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(61, 40, 29, 0.22);
+  border-radius: 0;
+}
+
+[data-print-era="art-deco"] .menu-item-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 14px;
+  align-items: baseline;
+}
+
+[data-print-era="art-deco"] .menu-item-leader {
+  display: none;
+}
+
+[data-print-era="art-deco"] .menu-item-name {
+  font-family: var(--font-deco);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-print-era="art-deco"] .menu-item-price {
+  font-family: var(--font-deco);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-ochre-text); /* Verified 5.41:1 WCAG AA on #F6EFE2 */
+}
+
+[data-print-era="art-deco"] .btn-inspect-3d {
+  border-color: var(--espresso-deep);
+  color: var(--espresso-deep);
+  background: rgba(35, 23, 16, 0.04);
+}
+
+[data-print-era="art-deco"] .btn-inspect-3d:hover {
+  background: var(--espresso-deep);
+  color: var(--paper-bright);
+}
+
+/* ==========================================================================
+   EDITION III: 1958 Mid-Century Trattoria Woodblock ([data-print-era="mid-century"])
+   Default edition honoring Est. 1958 — heavy inked woodblock border,
+   terracotta inner rule, 2-plate spot stamps, linocut culinary vignettes
+   ========================================================================== */
+
+[data-print-era="mid-century"] .menu-folio-sheet {
+  background-color: var(--paper-bright);
+  border: 3px solid var(--espresso-deep);
+  box-shadow:
+    inset 0 0 0 5px var(--paper-bright),
+    inset 0 0 0 7px var(--ink-terracotta),
+    var(--shadow-card);
+  padding: 40px 40px 36px;
+}
+
+[data-print-era="mid-century"] .folio-corner {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-terracotta);
+}
+
+[data-print-era="mid-century"] .folio-corner--tl { top: 13px; left: 13px; }
+[data-print-era="mid-century"] .folio-corner--tr { top: 13px; right: 13px; }
+[data-print-era="mid-century"] .folio-corner--bl { bottom: 13px; left: 13px; }
+[data-print-era="mid-century"] .folio-corner--br { bottom: 13px; right: 13px; }
+
+[data-print-era="mid-century"] .menu-course-head {
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--espresso-deep);
+}
+
+[data-print-era="mid-century"] .menu-course-kicker {
+  display: inline-block;
+  background-color: var(--ink-terracotta);
+  color: var(--paper-bright);
+  padding: 3px 9px;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 4px;
+}
+
+[data-print-era="mid-century"] .menu-course-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+[data-print-era="mid-century"] .course-vignette {
+  display: block;
+}
+
+[data-print-era="mid-century"] .menu-course-group > .era-divider {
+  display: none;
+}
+
+[data-print-era="mid-century"] .menu-course-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 34px;
+  row-gap: 20px;
+}
+
+[data-print-era="mid-century"] .menu-item-leader {
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive Print Folio Adjustments (<= 860px & 390px Mobile)
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .menu-course-grid,
+  [data-print-era="art-deco"] .menu-course-grid,
+  [data-print-era="mid-century"] .menu-course-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-print-era="belle-epoque"] .menu-folio-sheet {
+    padding: 34px 22px 28px;
+  }
+
+  [data-print-era="art-deco"] .menu-folio-sheet {
+    padding: 30px 20px 26px;
+  }
+
+  [data-print-era="mid-century"] .menu-folio-sheet {
+    padding: 28px 20px 24px;
+  }
+
+  .menu-course-title,
+  [data-print-era="belle-epoque"] .menu-course-title,
+  [data-print-era="art-deco"] .menu-course-title,
+  [data-print-era="mid-century"] .menu-course-title {
+    font-size: 1.35rem;
+  }
+
+  .menu-item-row {
+    padding-inline: 4px;
+  }
+
+  .menu-item-name {
+    font-size: 1rem;
+  }
+
+  .menu-item-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-item-actions {
+    width: 100%;
+  }
+
+  .course-vignette {
+    width: 60px;
+    height: 48px;
+  }
+}
